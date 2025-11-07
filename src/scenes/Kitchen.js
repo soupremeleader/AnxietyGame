@@ -103,15 +103,17 @@ export class Kitchen extends Phaser.Scene {
 
     update() {
         if (this.tasks['eat_done'] === 1 && this.tasks['wash_done'] === 1 && this.tasks['bed_done'] === 1) {
-            this.day += 1;
-            this.day_text.setText(`Day ${this.day}`);
+            setTimeout(() => {
+                this.day += 1;
+                this.day_text.setText(`Day ${this.day}`);
+
+                this.eat_task = this.replaceImage(this.eat_task, 'eat_to_do');
+                this.wash_task = this.replaceImage(this.wash_task, 'wash_to_do');
+                this.bed_task = this.replaceImage(this.bed_task, 'bed_to_do');
+            }, 700)
             this.tasks['eat_done'] = 0;
             this.tasks['wash_done'] = 0;
             this.tasks['bed_done'] = 0;
-
-            this.eat_task = this.replaceImage(this.eat_task, 'eat_to_do');
-            this.wash_task = this.replaceImage(this.wash_task, 'wash_to_do');
-            this.bed_task = this.replaceImage(this.bed_task, 'bed_to_do');
         }
     }
 }
