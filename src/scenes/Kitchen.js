@@ -4,6 +4,10 @@ export class Kitchen extends Phaser.Scene {
     day;
     day_text;
 
+    eat_task;
+    wash_task;
+    bed_task;
+
     constructor() {
         super('Kitchen');
         this.tasks = {
@@ -46,9 +50,9 @@ export class Kitchen extends Phaser.Scene {
 
         // add to do images
         const todoBoard = this.add.image(0.5 * this.cameras.main.width / 13, 0.75 * this.cameras.main.height / 9, 'todo_board').setOrigin(0, 0);
-        let eatTodo = this.add.image(0.85 * this.cameras.main.width / 13, 1.9 * this.cameras.main.height / 9, 'eat_to_do').setOrigin(0, 0);
-        let washTodo = this.add.image(0.8 * this.cameras.main.width / 13, 2.32 * this.cameras.main.height / 9, 'wash_to_do').setOrigin(0, 0);
-        let bedTodo = this.add.image(0.87 * this.cameras.main.width / 13, 2.67 * this.cameras.main.height / 9, 'bed_to_do').setOrigin(0, 0);
+        this.eat_task = this.add.image(0.85 * this.cameras.main.width / 13, 1.9 * this.cameras.main.height / 9, 'eat_to_do').setOrigin(0, 0);
+        this.wash_task = this.add.image(0.8 * this.cameras.main.width / 13, 2.32 * this.cameras.main.height / 9, 'wash_to_do').setOrigin(0, 0);
+        this.bed_task = this.add.image(0.87 * this.cameras.main.width / 13, 2.67 * this.cameras.main.height / 9, 'bed_to_do').setOrigin(0, 0);
 
         // set image sizes
         background.setDisplaySize(this.cameras.main.width, this.cameras.main.height);
@@ -59,9 +63,9 @@ export class Kitchen extends Phaser.Scene {
 
         // set to do image sizes
         todoBoard.setDisplaySize(3 * this.cameras.main.width / 13, 3.75 * this.cameras.main.height / 9);
-        eatTodo.setDisplaySize(1.1 * this.cameras.main.width / 13, 0.3 * this.cameras.main.height / 9);
-        washTodo.setDisplaySize(2 * this.cameras.main.width / 13, 0.33 * this.cameras.main.height / 9);
-        bedTodo.setDisplaySize(2 * this.cameras.main.width / 13, 0.37 * this.cameras.main.height / 9);
+        this.eat_task.setDisplaySize(1.1 * this.cameras.main.width / 13, 0.3 * this.cameras.main.height / 9);
+        this.wash_task.setDisplaySize(2 * this.cameras.main.width / 13, 0.33 * this.cameras.main.height / 9);
+        this.bed_task.setDisplaySize(2 * this.cameras.main.width / 13, 0.37 * this.cameras.main.height / 9);
 
 
         // add events
@@ -70,14 +74,14 @@ export class Kitchen extends Phaser.Scene {
         this.switchSceneObject(table, 'Table');
         this.switchSceneObject(knifeBoard, "Cutting");
 
-        eatTodo = this.setTodoAsDone(eatTodo, 'eat_done');
-        washTodo = this.setTodoAsDone(washTodo, 'wash_done');
-        bedTodo = this.setTodoAsDone(bedTodo, 'bed_done');
+        this.eat_task = this.setTodoAsDone(this.eat_task, 'eat_done');
+        this.wash_task = this.setTodoAsDone(this.wash_task, 'wash_done');
+        this.bed_task = this.setTodoAsDone(this.bed_task, 'bed_done');
     }
 
     switchSceneObject(object, string) {
         object.setInteractive();
-        object.on('pointerdown', (pointer) => {
+        object.on('pointerdown', () => {
             this.scene.switch(string);
         }, this);
     }
@@ -85,21 +89,16 @@ export class Kitchen extends Phaser.Scene {
     setTodoAsDone(object, string) {
         object.setInteractive();
         object.on('pointerdown', () => {
-            this.replaceImage(object, string)
+            object = this.replaceImage(object, string);
         })
+
+        return object;
     }
 
     replaceImage(object, string) {
-        let width = object.displayWidth;
-            let height = object.displayHeight;
-            let x = object.x;
-            let y = object.y;
-            object.destroy();
-            object = this.add.image(x, y, string).setOrigin(0, 0);
-            object.setDisplaySize(width, height);
-            this.tasks[string] = 1;
-            console.log(this.tasks);
-            return object;
+        object.setTexture(string);
+        this.tasks[string] = 1;
+        return object;
     }
 
     update() {
@@ -109,6 +108,10 @@ export class Kitchen extends Phaser.Scene {
             this.tasks['eat_done'] = 0;
             this.tasks['wash_done'] = 0;
             this.tasks['bed_done'] = 0;
+
+            this.eat_task = this.replaceImage(this.eat_task, 'eat_to_do');
+            this.wash_task = this.replaceImage(this.wash_task, 'wash_to_do');
+            this.bed_task = this.replaceImage(this.bed_task, 'bed_to_do');
         }
     }
 }
