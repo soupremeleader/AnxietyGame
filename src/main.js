@@ -17,10 +17,13 @@ const config = {
     height: sizes.height,
     backgroundColor: '#000000',
     pixelArt: false,
+    physics: {
+        default: 'arcade',
+    },
     scene: [
+        Sink,
         Kitchen,
         Fridge,
-        Sink,
         Table,
         Cutting
     ],
